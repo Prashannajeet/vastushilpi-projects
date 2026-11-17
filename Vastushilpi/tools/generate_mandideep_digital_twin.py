@@ -71,7 +71,10 @@ def add_polygon_mesh(
         perimeter.append(perimeter[-1] + float(np.hypot(second[0] - first[0], second[1] - first[1])))
     for index, (x, y) in enumerate(xy):
         u = (perimeter[index] / 14.0) % 1.0
-        vertices.extend([[x, y, 0.0], [x, y, height]])
+        # glTF is Y-up. Cesium applies the standard Y-up -> Z-up correction
+        # before the ENU model matrix, so encode local coordinates as
+        # [east, up, -north]. This preserves east/north/up in the scene.
+        vertices.extend([[x, 0.0, -y], [x, height, -y]])
         uvs.extend([[u, 0.02], [u, 0.98]])
     for index in range(len(xy)):
         nxt = (index + 1) % len(xy)
@@ -84,7 +87,7 @@ def add_polygon_mesh(
     top_base = len(vertices)
     for lon, lat in top_vertices:
         x, y = transformer.transform(lon, lat)
-        vertices.extend([[x - origin_x, y - origin_y, height]])
+        vertices.extend([[x - origin_x, height, -(y - origin_y)]])
         uvs.append([0.5, 0.5])
     for tri in np.asarray(top_faces):
         faces.append([top_base + int(tri[0]), top_base + int(tri[1]), top_base + int(tri[2])])
