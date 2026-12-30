@@ -79,16 +79,16 @@
       map.addSource("streetviewRoutes", {type: "geojson", data: routeFeatures(records)});
       map.addSource("streetviewCaptures", {type: "geojson", data: {type: "FeatureCollection", features: points}});
       map.addSource("streetviewSelection", {type: "geojson", data: {type: "FeatureCollection", features: []}});
-      map.addLayer({id: "streetview-route", type: "line", source: "streetviewRoutes", paint: {"line-color": "#26dbad", "line-width": 3, "line-opacity": .9}});
+      map.addLayer({id: "streetview-route", type: "line", source: "streetviewRoutes", paint: {"line-color": "#26dbad", "line-width": 2, "line-opacity": .9}});
       map.addLayer({id: "streetview-points", type: "circle", source: "streetviewCaptures", paint: {
         "circle-color": ["match", ["get", "type"], "video", "#ffcf65", "#26dbad"],
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3, 15, 6, 18, 9],
-        "circle-stroke-color": "#06222d", "circle-stroke-width": 1.2,
+        "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 1.5, 15, 2.5, 18, 4],
+        "circle-stroke-color": "#06222d", "circle-stroke-width": .7,
         "circle-opacity": .94
       }});
       map.addLayer({id: "streetview-selected", type: "circle", source: "streetviewSelection", paint: {
         "circle-color": "#ffffff", "circle-opacity": .12,
-        "circle-radius": 15, "circle-stroke-color": "#ffffff", "circle-stroke-width": 3
+        "circle-radius": 7, "circle-stroke-color": "#ffffff", "circle-stroke-width": 2
       }});
       setVisible(toggle.checked);
       map.on("click", "streetview-points", event => {
