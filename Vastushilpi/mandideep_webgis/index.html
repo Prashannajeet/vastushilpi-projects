@@ -39,6 +39,23 @@
         <label class="check"><input data-layer="flyovers" type="checkbox" checked /> 3D flyovers / bridge piers</label>
       </section>
 
+      <section><h2>Street View captures</h2>
+        <label class="check"><input id="streetview-toggle" type="checkbox" checked /> Show photo and video locations</label>
+        <div class="button-row"><button id="streetview-open" type="button">Open 360 viewer</button><button id="streetview-fit" type="button">Zoom to 30 Dec route</button></div>
+        <p class="muted">251 photos and 43 video previews linked by capture time. Mapped points use recorded GPS; video points show the start location.</p>
+        <p id="streetview-status" class="muted">Loading capture locations…</p>
+      </section>
+
+      <section><h2>Stormwater SWMM model</h2>
+        <label class="check"><input data-swmm-layer="nodes" type="checkbox" checked /> SWMM junctions + outfall</label>
+        <label class="check"><input data-swmm-layer="conduits" type="checkbox" checked /> SWMM conduits / linkages</label>
+        <label class="check"><input data-swmm-layer="catchments" type="checkbox" /> SWMM subcatchments</label>
+        <label class="check"><input data-swmm-layer="widthSources" type="checkbox" /> Drain width-source polygons</label>
+        <label class="check"><input data-swmm-layer="surveyLines" type="checkbox" /> Surveyed drainage lines</label>
+        <label class="check"><input data-swmm-layer="burnCorridors" type="checkbox" /> Hydraulic burn corridors</label>
+        <p class="muted">R5 v3.1 network + v3.2 measured-width update · 242 links · 287 nodes · 286 catchments. Conduit attributes retain from/to node IDs, invert levels, slope, width, roughness and capacity estimates.</p>
+      </section>
+
       <section><h2>Climate baseline</h2>
         <label class="check"><input id="lst-toggle" type="checkbox" checked /> Measured LST · Landsat 9</label>
         <p id="lst-source-note" class="muted">Loading official Landsat surface temperature…</p>
@@ -58,9 +75,11 @@
       </section>
       <footer>Analysis CRS: EPSG:32643 · Display CRS: EPSG:4326<br />Data is local and versioned with this web app.</footer>
     </aside>
-    <main class="map-wrap"><div id="map"></div><canvas id="weather-canvas" aria-hidden="true"></canvas><button id="panel-toggle" class="panel-toggle" aria-label="Toggle layers panel">☰</button><div class="map-title"><strong>Mandideep | Main map</strong><span>ArcGIS Satellite · terrain-ready · standalone web app</span></div><div id="legend" class="legend"><strong>Legend</strong><span><i class="swatch aoi"></i>AOI</span><span><i class="swatch tree"></i>Tree canopy</span><span><i class="swatch building"></i>Building</span><span><i class="swatch road"></i>Roads + class balloons</span><span><i class="swatch rail"></i>Railways</span><span><i class="swatch water"></i>Water body polygons</span><span><i class="swatch flyover"></i>3D flyover</span><span><i class="lst-gradient"></i>Measured LST · °C</span><span class="heat-scale"><span>10</span><span>30</span><span>50</span></span><span><i class="heat-gradient"></i>Heat proxy · not °C</span><span class="heat-scale"><span>0 lower</span><span>50 moderate</span><span>100 high</span></span></div></main>
+    <main class="map-wrap"><div id="map"></div><canvas id="weather-canvas" aria-hidden="true"></canvas><button id="panel-toggle" class="panel-toggle" aria-label="Toggle layers panel">☰</button><div class="map-title"><strong>Mandideep | Main map</strong><span>ArcGIS Satellite · terrain-ready · standalone web app</span></div><div id="legend" class="legend"><strong>Legend</strong><span><i class="swatch aoi"></i>AOI</span><span><i class="swatch tree"></i>Tree canopy</span><span><i class="swatch building"></i>Building</span><span><i class="swatch road"></i>Roads + class balloons</span><span><i class="swatch rail"></i>Railways</span><span><i class="swatch water"></i>Water body polygons</span><span><i class="swatch flyover"></i>3D flyover</span><span><i class="lst-gradient"></i>Measured LST · °C</span><span class="heat-scale"><span>10</span><span>30</span><span>50</span></span><span><i class="heat-gradient"></i>Heat proxy · not °C</span><span class="heat-scale"><span>0 lower</span><span>50 moderate</span><span>100 high</span></span></div><div id="streetview-panel" class="streetview-panel" role="dialog" aria-label="Street View captures" hidden><div class="streetview-panel-header"><strong>Mandideep Street View</strong><div><a id="streetview-new-tab" href="public/streetview/index.html" target="_blank" rel="noopener">Full page ↗</a><button id="streetview-close" type="button" aria-label="Close Street View">✕ Back to map</button></div></div><iframe id="streetview-frame" title="Mandideep Street View" loading="lazy"></iframe></div></main>
   </div>
   <script src="public/vendor/maplibre-gl.js"></script>
   <script src="app.js"></script>
+  <script src="swmm_layers.js"></script>
+  <script src="streetview_integration.js"></script>
 </body>
 </html>
