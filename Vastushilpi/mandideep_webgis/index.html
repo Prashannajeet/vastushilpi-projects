@@ -39,6 +39,16 @@
         <label class="check"><input data-layer="flyovers" type="checkbox" checked /> 3D flyovers / bridge piers</label>
       </section>
 
+      <section><h2>Stormwater SWMM model</h2>
+        <label class="check"><input data-swmm-layer="nodes" type="checkbox" checked /> SWMM junctions + outfall</label>
+        <label class="check"><input data-swmm-layer="conduits" type="checkbox" checked /> SWMM conduits / linkages</label>
+        <label class="check"><input data-swmm-layer="catchments" type="checkbox" /> SWMM subcatchments</label>
+        <label class="check"><input data-swmm-layer="widthSources" type="checkbox" /> Drain width-source polygons</label>
+        <label class="check"><input data-swmm-layer="surveyLines" type="checkbox" /> Surveyed drainage lines</label>
+        <label class="check"><input data-swmm-layer="burnCorridors" type="checkbox" /> Hydraulic burn corridors</label>
+        <p class="muted">R5 v3.1 network + v3.2 measured-width update · 242 links · 287 nodes · 286 catchments. Conduit attributes retain from/to node IDs, invert levels, slope, width, roughness and capacity estimates.</p>
+      </section>
+
       <section><h2>Climate baseline</h2>
         <label class="check"><input id="lst-toggle" type="checkbox" checked /> Measured LST · Landsat 9</label>
         <p id="lst-source-note" class="muted">Loading official Landsat surface temperature…</p>
@@ -62,5 +72,6 @@
   </div>
   <script src="public/vendor/maplibre-gl.js"></script>
   <script src="app.js"></script>
+  <script src="swmm_layers.js"></script>
 </body>
 </html>

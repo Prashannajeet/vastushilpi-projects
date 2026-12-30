@@ -1,0 +1,24 @@
+{
+  "project": "Mandideep stormwater SWMM network",
+  "model_revision": "R5 v3.1.0 network + v3.2.0 measured-width hydraulic corridor update + v3.2.1 smooth channel-burn terrain reference",
+  "analysis_crs": "EPSG:32643 / WGS 84 UTM Zone 43N",
+  "display_crs": "EPSG:4326 / WGS 84",
+  "swmm_input": "stormwater_model\\mandideep_swmm\\versions\\v3.1.0_r5_revised_dwg_survey_update\\mandideep_grouped_design_swmm_Q25_CWC_Betwa_3hr_R5.inp",
+  "components": {
+    "junctions": 286,
+    "outfalls": 1,
+    "conduits": 242,
+    "subcatchments": 286,
+    "coordinates": "[COORDINATES] from R5 INP",
+    "linkage": "conduits carry from_i and to_i node IDs; catchments carry node_i linkage"
+  },
+  "qa_caveat": "The latest smooth 1 m terrain-burn product is resampled from a 15 m GEM15/FABDEM surface; it is a visualization/terrain-preparation aid, not surveyed 1 m elevation.",
+  "generated_files": {
+    "mandideep_swmm_nodes_wgs84.geojson": 287,
+    "mandideep_swmm_conduits_wgs84.geojson": 242,
+    "mandideep_swmm_catchments_wgs84.geojson": 286,
+    "mandideep_swmm_width_sources_wgs84.geojson": 179,
+    "mandideep_swmm_burn_corridors_wgs84.geojson": 3511,
+    "mandideep_swmm_survey_lines_wgs84.geojson": 409
+  }
+}
